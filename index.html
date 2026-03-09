@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 С 8 Марта! 🌸</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd1e6 0%, #ffe4f2 40%, #fff0f7 100%);
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер с падающими элементами */
+        .falling-items {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .falling-item {
+            position: absolute;
+            font-size: 24px;
+            user-select: none;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            will-change: transform;
+            color: #ff80a5;
+            text-shadow: 0 2px 5px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Карточка с поздравлением */
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25), 0 0 0 2px #fff8 inset, 0 0 0 4px #ffb6c1 inset;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid #ffbfd7;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+            color: #b34180;
+            text-shadow: 2px 2px 0 #ffe1f0;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+
+        h1::before, h1::after {
+            content: "🌸";
+            margin: 0 10px;
+            font-size: 2rem;
+        }
+
+        h1::after {
+            content: "🌷";
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #ffa5c3;
+            border-radius: 60px;
+            background: #fff0f5;
+            color: #7f2b5c;
+            font-weight: 500;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(255, 132, 172, 0.2);
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff69aa;
+            background: #ffeef7;
+            box-shadow: 0 8px 16px rgba(255, 105, 170, 0.3);
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b34180" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff9acb, #ff6f9e);
+            border: none;
+            padding: 18px 36px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #b33f6f, 0 10px 20px rgba(255, 64, 128, 0.4);
+            transition: 0.1s ease-out;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 32px;
+            border: 2px solid #ffe2f0;
+        }
+
+        button:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #b33f6f, 0 10px 20px rgba(255, 64, 128, 0.4);
+        }
+
+        .greeting-box {
+            background: rgba(255, 240, 245, 0.8);
+            border-radius: 40px 20px 40px 20px;
+            padding: 28px 20px;
+            border: 3px dashed #ff87b3;
+            font-size: 1.5rem;
+            color: #992d62;
+            line-height: 1.5;
+            box-shadow: 0 8px 0 #ffacc9;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.4s;
+            backdrop-filter: blur(4px);
+        }
+
+        .greeting-text {
+            margin: 0;
+            word-break: break-word;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #b35f84;
+        }
+
+        /* декоративные уголки */
+        .corner {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.4;
+            z-index: 5;
+            pointer-events: none;
+        }
+        .corner-tl { top: 10px; left: 10px; transform: rotate(-15deg); }
+        .corner-tr { top: 10px; right: 10px; transform: rotate(15deg); }
+        .corner-bl { bottom: 10px; left: 10px; transform: rotate(15deg); }
+        .corner-br { bottom: 10px; right: 10px; transform: rotate(-15deg); }
+    </style>
+</head>
+<body>
+    <!-- Статичные декоративные цветы по углам -->
+    <div class="corner corner-tl">🌷🌷</div>
+    <div class="corner corner-tr">🌸🌸</div>
+    <div class="corner corner-bl">🌼🌼</div>
+    <div class="corner corner-br">💐💐</div>
+
+    <!-- Контейнер для анимированных падающих элементов -->
+    <div class="falling-items" id="fallingContainer"></div>
+
+    <!-- Основной блок -->
+    <div class="card">
+        <h1>Создай поздравление</h1>
+
+        <div class="input-group">
+            <input type="text" id="nameInput" placeholder="Имя (например, Леночка)" value="Любимая">
+            <select id="recipientSelect">
+                <option value="мама">🌺 Мама</option>
+                <option value="сестра" selected>🌸 Сестра</option>
+                <option value="бабушка">🌼 Бабушка</option>
+                <option value="подруга">💐 Подруга</option>
+            </select>
+        </div>
+
+        <button id="generateBtn">🌸 Создать 🌸</button>
+
+        <div class="greeting-box" id="greetingOutput">
+            <span class="greeting-text">💖 Твоё поздравление появится здесь 💖</span>
+        </div>
+
+        <footer>С 8 Марта! 💐 Пусть сбудутся мечты</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ------------------- 1. Падающие цветы и сердечки -------------------
+            function createFallingItems(count = 30) {
+                const container = document.getElementById('fallingContainer');
+                if (!container) return;
+                container.innerHTML = ''; // очистка (если нужно пересоздать)
+                const symbols = ['🌸', '🌷', '🌺', '🌼', '🌻', '💐', '🌸', '🌷', '❤️', '💖', '💗', '🌹', '🥀', '✨', '💫'];
+                for (let i = 0; i < count; i++) {
+                    const item = document.createElement('div');
+                    item.classList.add('falling-item');
+                    // Случайный символ
+                    const emoji = symbols[Math.floor(Math.random() * symbols.length)];
+                    item.textContent = emoji;
+                    // Случайный размер от 16px до 48px
+                    const size = 16 + Math.floor(Math.random() * 32);
+                    item.style.fontSize = size + 'px';
+                    // Случайная горизонтальная позиция (0..100%)
+                    const left = Math.random() * 100;
+                    item.style.left = left + '%';
+                    // Случайная длительность анимации (4-12 секунд)
+                    const duration = 4 + Math.random() * 8;
+                    item.style.animationDuration = duration + 's';
+                    // Случайная задержка (0..10 секунд)
+                    const delay = Math.random() * 10;
+                    item.style.animationDelay = delay + 's';
+                    // Случайная прозрачность (0.4..0.9)
+                    const opacity = 0.4 + Math.random() * 0.5;
+                    item.style.opacity = opacity;
+                    container.appendChild(item);
+                }
+            }
+
+            // Запускаем генерацию падающих элементов при загрузке страницы
+            window.addEventListener('load', function() {
+                createFallingItems(40); // можно изменить количество
+            });
+
+            // ------------------- 2. Поздравления (тексты) -------------------
+            const greetingsDB = {
+                мама: [
+                    "Мамочка {name}, с 8 Марта! Ты — мой свет и опора. Желаю тебе крепкого здоровья, весеннего тепла и бесконечной радости!",
+                    "Дорогая {name}! Спасибо за твою заботу и нежность. Пусть каждый день дарит цветы, улыбки и приятные сюрпризы! 🌷",
+                    "{name}, с праздником весны! Оставайся такой же молодой, красивой и жизнерадостной. Целую крепко! 💐",
+                    "Самая лучшая {name}, поздравляю с 8 марта! Пусть в душе всегда цветут сады, а глаза сияют счастьем!"
+                ],
+                сестра: [
+                    "Сестрёнка {name}, с 8 марта! Ты моя лучшая подруга и пример для подражания. Будь всегда такой же яркой и неповторимой! 💖",
+                    "{name}, с праздником! Пусть твоя жизнь будет похожа на весенний букет — свежей, ароматной и прекрасной!",
+                    "Любимая сестричка {name}! Желаю тебе исполнения самых заветных желаний, много поводов для улыбок и настоящего женского счастья!",
+                    "С 8 Марта, {name}! Пусть каждый день приносит только приятные эмоции, а всё задуманное сбывается легко и быстро!"
+                ],
+                бабушка: [
+                    "Бабушка {name}, с праздником! Здоровья тебе, уюта в доме и побольше тёплых встреч с родными. Ты у нас самая лучшая! 🌸",
+                    "Дорогая {name}! Пусть эта весна подарит тебе бодрость духа, внимание близких и много солнечных дней!",
+                    "{name}, с 8 марта! Твоя мудрость и доброта согревают нас каждый день. Будь счастлива и любима!",
+                    "Любимая бабуля {name}, поздравляю! Желаю, чтобы внуки радовали, здоровье не подводило, а на душе всегда было тепло!"
+                ],
+                подруга: [
+                    "Подружка {name}, с 8 марта! Ты — мой лучик счастья! Оставайся такой же стильной, весёлой и вдохновляющей! 🌺",
+                    "{name}, с праздником! Пусть твоя жизнь играет яркими красками, а сердце всегда будет открыто для любви!",
+                    "С 8 Марта, {name}! Желаю тебе головокружительных романов, потрясающих путешествий и море цветов!",
+                    "Дорогая {name}! Пусть в твоей жизни будет всё, что делает женщину счастливой: цветы, комплименты, нежность и радость!"
+                ]
+            };
+
+            // ------------------- 3. Обработка кнопки -------------------
+            const nameInput = document.getElementById('nameInput');
+            const selectEl = document.getElementById('recipientSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const greetingOutputDiv = document.getElementById('greetingOutput');
+            const greetingTextSpan = greetingOutputDiv.querySelector('.greeting-text');
+
+            generateBtn.addEventListener('click', function() {
+                // Получаем имя (если пусто, подставляем "милая")
+                let name = nameInput.value.trim();
+                if (name === '') {
+                    name = 'милая';
+                }
+
+                // Получаем ключ для базы (к кому обращаемся)
+                const recipientKey = selectEl.value; // 'мама', 'сестра', 'бабушка', 'подруга'
+
+                // Выбираем массив фраз для данного получателя, либо общий запасной
+                let phrases = greetingsDB[recipientKey];
+                if (!phrases || phrases.length === 0) {
+                    // fallback — общие фразы
+                    phrases = [
+                        "{name}, с 8 марта! Желаю счастья, здоровья и весеннего настроения!",
+                        "Дорогая {name}, поздравляю с Международным женским днём! Пусть сбудутся мечты!",
+                        "{name}, с праздником весны! Оставайся прекрасной и неповторимой!"
+                    ];
+                }
+
+                // Выбираем случайную фразу
+                const randomIndex = Math.floor(Math.random() * phrases.length);
+                let rawGreeting = phrases[randomIndex];
+
+                // Подставляем имя (заменяем {name} на введённое имя)
+                let finalGreeting = rawGreeting.replace(/\{name\}/g, name);
+
+                // Дополнительно можно добавить обращение (мама/сестра и т.д.) если хотим — но у нас уже есть имя.
+                // Если имя пустое, оставим обращение по умолчанию, но мы уже подставили 'милая'.
+
+                // Выводим в div
+                greetingTextSpan.textContent = finalGreeting;
+
+                // Маленькая анимация "вспышка" для блока с поздравлением
+                greetingOutputDiv.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    greetingOutputDiv.style.transform = 'scale(1)';
+                }, 150);
+            });
+
+            // ------------------- 4. Лёгкая начальная инициализация (красиво) -------------------
+            // При загрузке показываем пример с именем по умолчанию
+            window.addEventListener('load', function() {
+                // можно сразу сгенерировать что-то, чтобы не было пусто
+                // но по желанию. Оставим как есть — уже стоит текст-заглушка.
+                // Если хотим, можем сэмулировать клик при старте:
+                // generateBtn.click();
+                // Но пользователю, возможно, интереснее самой нажать.
+            });
+
+        })();
+    </script>
+</body>
+</html>
